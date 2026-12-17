@@ -1,0 +1,190 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    font-family: Tahoma, Arial, sans-serif;
+    background: #F3F1F7;
+    color: #252331;
+    direction: rtl;
+  }
+  
+  .header {
+    background: #6546A5;
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+  }
+  
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .logo {
+    background: white;
+    color: #6546A5;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    font-weight: bold;
+  }
+  
+  .brand h1 {
+    font-size: 21px;
+    margin-bottom: 5px;
+  }
+  
+  .brand span {
+    font-size: 12px;
+    opacity: 0.85;
+  }
+  
+  .user {
+    background: rgba(255,255,255,0.15);
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+  
+  .container {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0 20px;
+  }
+  
+  .welcome {
+    margin-bottom: 25px;
+  }
+  
+  .welcome h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+  }
+  
+  .welcome p {
+    color: #777481;
+    font-size: 14px;
+  }
+  
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+  
+  .card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+    border: 1px solid #EBE8F0;
+  }
+  
+  .card span {
+    font-size: 27px;
+  }
+  
+  .card h3 {
+    font-size: 14px;
+    margin: 15px 0;
+    color: #777481;
+  }
+  
+  .card strong {
+    font-size: 28px;
+    color: #6546A5;
+  }
+  
+  .card.warning strong {
+    color: #C28A2C;
+  }
+  
+  .quick, .recent {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 25px;
+    border: 1px solid #EBE8F0;
+  }
+  
+  .quick h2, .recent h2 {
+    font-size: 18px;
+    margin-bottom: 20px;
+  }
+  
+  .actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  
+  .actions button {
+    border: none;
+    background: #F3F1F7;
+    color: #6546A5;
+    padding: 17px 10px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  
+  .actions button:hover {
+    background: #6546A5;
+    color: white;
+  }
+  
+  .recent p {
+    color: #999;
+    font-size: 14px;
+  }
+  
+  footer {
+    text-align: center;
+    padding: 25px;
+    color: #999;
+    font-size: 12px;
+  }
+  
+  @media (max-width: 750px) {
+    .stats {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  
+    .actions {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  
+    .header {
+      padding: 15px;
+    }
+  
+    .brand h1 {
+      font-size: 16px;
+    }
+  }
+  
+  @media (max-width: 380px) {
+    .stats {
+      grid-template-columns: 1fr;
+    }
+  }
+ 
+/* مخفی کردن فرم‌ها در حالت عادی */
+#productForm,
+#purchaseForm,
+#issueForm {
+  display: none;
+}

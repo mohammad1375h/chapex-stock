@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6546A5">
+  <title>CHAPEX STOCK | مدیریت انبار</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+
+<header class="header">
+  <div class="brand">
+    <div class="logo">C</div>
+    <div>
+      <h1>CHAPEX STOCK</h1>
+      <span>سیستم مدیریت انبار چاپخانه</span>
+    </div>
+  </div>
+  <div class="user">مدیر سیستم</div>
+</header>
+
+<main class="container">
+
+  <section class="welcome">
+    <h2>خوش آمدید 👋</h2>
+    <p>وضعیت انبار چاپخانه را از اینجا مدیریت کنید.</p>
+  </section>
+
+  <section class="stats">
+    <div class="stat-card">
+      <span>📦</span>
+      <h3>تعداد کالاها</h3>
+      <strong id="totalProducts">0</strong>
+    </div>
+
+    <div class="stat-card">
+      <span>📊</span>
+      <h3>موجودی کل</h3>
+      <strong id="totalStock">0</strong>
+    </div>
+
+    <div class="stat-card">
+      <span>⚠️</span>
+      <h3>کمبود موجودی</h3>
+      <strong id="lowStockCount">0</strong>
+    </div>
+
+    <div class="stat-card">
+      <span>👥</span>
+      <h3>کارکنان</h3>
+      <strong>0</strong>
+    </div>
+  </section>
+
+  <section class="quick">
+    <h2>دسترسی سریع</h2>
+
+    <div class="quick-buttons">
+      <button id="openProductForm">➕ ثبت کالای جدید</button>
+      <button id="openPurchaseForm">📥 ثبت خرید کالا</button>
+      <button id="openIssueForm">📤 ثبت خروج کالا</button>
+      <button type="button" onclick="document.getElementById('inventoryReport').scrollIntoView({behavior:'smooth'})">
+        📊 گزارش انبار
+      </button>
+    </div>
+  </section>
+
+  <section class="recent">
+    <h2>آخرین فعالیت‌ها</h2>
+    <p>فعالیت‌های انبار در این قسمت نمایش داده می‌شوند.</p>
+  </section>
+
+  <section class="recent" id="lowStockSection">
+    <h2>⚠️ هشدار کمبود موجودی</h2>
+    <div id="lowStockList">
+      <p>در حال بررسی موجودی...</p>
+    </div>
+  </section>
+
+  <section class="recent" id="productsSection">
+    <h2>📦 فهرست کالاهای انبار</h2>
+    <div id="productsList">
+      <p>هنوز کالایی ثبت نشده است.</p>
+    </div>
+  </section>
+
+  <section class="recent" id="inventoryReport">
+    <h2>📊 گزارش گردش انبار</h2>
+
+    <div id="reportSummary"></div>
+
+    <div class="report-filters">
+      <input
+        type="text"
+        id="reportSearch"
+        placeholder="جستجوی نام کالا..."
+      >
+
+      <select id="reportType">
+        <option value="all">همه فعالیت‌ها</option>
+        <option value="خرید">فقط خریدها</option>
+        <option value="خروج">فقط خروج کالا</option>
+      </select>
+
+      <label>از تاریخ:</label>
+      <input type="date" id="reportStartDate">
+
+      <label>تا تاریخ:</label>
+      <input type="date" id="reportEndDate">
+
+      <button type="button" id="clearReportFilters">
+        پاک کردن فیلترها
+      </button>
+    </div>
+
+    <h3>گزارش خریدها و خروج کالا</h3>
+
+    <div id="reportList">
+      <p>هنوز گزارشی ثبت نشده است.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- فرم ثبت کالا -->
+<div class="form-popup" id="productForm">
+  <div class="form-content">
+    <h2>ثبت کالای جدید</h2>
+
+    <label>نام کالا</label>
+    <input type="text" id="productName" placeholder="مثلاً بنر عرض ۳۲۰">
+
+    <label>دسته‌بندی</label>
+    <input type="text" id="productCategory" placeholder="مثلاً بنر">
+
+    <label>توضیحات</label>
+    <textarea id="productDescription" placeholder="توضیحات کالا"></textarea>
+
+    <label>واحد شمارش</label>
+    <select id="productUnit">
+      <option value="عدد">عدد</option>
+      <option value="رول">رول</option>
+      <option value="بسته">بسته</option>
+      <option value="کارتن">کارتن</option>
+      <option value="کیلوگرم">کیلوگرم</option>
+    </select>
+
+    <label>حداقل موجودی</label>
+    <input type="number" id="productMinStock" value="3" min="0">
+
+    <button type="button" id="saveProduct">ثبت کالا</button>
+    <button type="button" id="closeProductForm">بستن</button>
+  </div>
+</div>
+
+<!-- فرم ثبت خرید -->
+<div class="form-popup" id="purchaseForm">
+  <div class="form-content">
+    <h2>ثبت خرید کالا</h2>
+
+    <label>انتخاب کالا</label>
+    <select id="purchaseProduct"></select>
+
+    <label>تعداد خرید</label>
+    <input type="number" id="purchaseQuantity" min="1" placeholder="تعداد">
+
+    <label>نام تأمین‌کننده</label>
+    <input type="text" id="purchaseSupplier" placeholder="نام فروشنده">
+
+    <label>قیمت خرید هر واحد (تومان)</label>
+    <input type="number" id="purchaseUnitCost" min="0" placeholder="قیمت">
+
+    <button type="button" id="savePurchase">ثبت خرید</button>
+    <button type="button" id="closePurchaseForm">بستن</button>
+  </div>
+</div>
+
+<!-- فرم ثبت خروج -->
+<div class="form-popup" id="issueForm">
+  <div class="form-content">
+    <h2>ثبت خروج کالا</h2>
+
+    <label>انتخاب کالا</label>
+    <select id="issueProduct"></select>
+
+    <label>تعداد خروج</label>
+    <input type="number" id="issueQuantity" min="1" placeholder="تعداد">
+
+    <label>نام تحویل‌گیرنده</label>
+    <input type="text" id="issueEmployee" placeholder="نام کارمند">
+
+    <label>توضیحات</label>
+    <textarea id="issueDescription" placeholder="توضیحات خروج کالا"></textarea>
+
+    <button type="button" id="saveIssue">ثبت خروج</button>
+    <button type="button" id="closeIssueForm">بستن</button>
+  </div>
+</div>
+
+<footer>
+  <p>CHAPEX STOCK | سیستم مدیریت انبار چاپخانه</p>
+</footer>
+
+<script src="app.js"></script>
+
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./service-worker.js")
+        .then(() => console.log("CHAPEX STOCK آماده نصب است"))
+        .catch(error => console.log("خطای Service Worker:", error));
+    });
+  }
+  </script>
+  
+</body>
+</html>
