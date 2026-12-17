@@ -841,3 +841,56 @@ updateIssueOptions();
 renderLowStock();
 renderReport();
 updateDashboard();
+
+// دکمه تهیه نسخه پشتیبان
+const backupButton = document.createElement("button");
+
+backupButton.textContent = "📥 دریافت نسخه پشتیبان انبار";
+
+backupButton.style.cssText = `
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  padding: 14px 18px;
+  background: #6546A5;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+`;
+
+backupButton.addEventListener("click", function() {
+  const backup = {
+    products: products,
+    purchases: purchases,
+    issues: issues,
+    backupDate: new Date().toISOString()
+  };
+
+  const file = new Blob(
+    [JSON.stringify(backup, null, 2)],
+    { type: "application/json" }
+  );
+
+  const url = URL.createObjectURL(file);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "CHAPEX-STOCK-BACKUP.json";
+  link.click();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+  alert(
+    "نسخه پشتیبان آماده شد.\n" +
+    "تعداد کالاها: " + products.length + "\n" +
+    "تعداد خریدها: " + purchases.length + "\n" +
+    "تعداد خروج‌ها: " + issues.length
+  );
+});
+
+document.body.appendChild(backupButton);
